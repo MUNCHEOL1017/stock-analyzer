@@ -1,7 +1,10 @@
 # render.com(및 여느 Docker 호스트)용 배포 이미지. 이 서버는 원래 Windows PowerShell 5.1 로컬앱으로
 # 만들어졌는데, PowerShell Core(pwsh)는 Windows/Linux 양쪽에서 거의 같은 코드가 그대로 돌아가므로
 # 코드 전체를 다시 짜는 대신(Node/Python 포팅은 이전에 보류함) 이 이미지 안에서 pwsh로 실행한다.
-FROM mcr.microsoft.com/powershell:7.4-debian-bookworm-slim
+# mcr.microsoft.com/powershell 이미지는 MS가 폐기(deprecated)했음(2026-08-10, 빌드 실패로 발견) —
+# 현재 공식 안내는 pwsh가 포함된 .NET SDK 이미지를 쓰는 것. SDK 전체라 이미지가 큰 편이지만
+# (개발/테스트용으로 안내되는 이미지) 신뢰도를 위해 우선 이걸로 확실히 띄운다.
+FROM mcr.microsoft.com/dotnet/sdk:9.0
 
 # lib.ps1이 SEC/DART 호출에 curl을 직접 쓰므로 설치해둔다(베이스 이미지엔 기본 포함 안 될 수 있음).
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
