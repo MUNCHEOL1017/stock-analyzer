@@ -202,7 +202,8 @@ function Get-KrBusinessSectionTextRaw {
     $zipPath = Join-Path ([System.IO.Path]::GetTempPath()) ("dartdoc_{0}.zip" -f (Get-Random))
     $extractDir = Join-Path ([System.IO.Path]::GetTempPath()) ("dartdoc_ex_{0}" -f (Get-Random))
     try {
-        Invoke-WebRequest -Uri "https://opendart.fss.or.kr/api/document.xml?crtfc_key=$Global:DartApiKey&rcept_no=$RceptNo" -OutFile $zipPath
+        # -TimeoutSec 없으면 응답 없는 연결에 단일 스레드 서버 전체가 멈출 수 있음(2026-08-10, render.com에서 발견).
+        Invoke-WebRequest -Uri "https://opendart.fss.or.kr/api/document.xml?crtfc_key=$Global:DartApiKey&rcept_no=$RceptNo" -OutFile $zipPath -TimeoutSec 20
         New-Item -ItemType Directory -Path $extractDir | Out-Null
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $extractDir)

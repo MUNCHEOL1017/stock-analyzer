@@ -25,7 +25,10 @@ function Get-KrDailyPricesRaw {
     $begin = $end.AddDays(-[math]::Ceiling($Days * 1.6))  # 주말/휴장 감안 여유
     $url = "https://api.finance.naver.com/siseJson.naver?symbol=$StockCode&requestType=1&startTime=$($begin.ToString('yyyyMMdd'))&endTime=$($end.ToString('yyyyMMdd'))&timeframe=day"
     try {
-        $res = Invoke-WebRequest -Uri $url -Headers @{ 'User-Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36' } -UseBasicParsing
+        # -TimeoutSec 없이 두면 이 호출 하나가 응답 없이 멈출 때(2026-08-10, render.com에서 DART
+        # 호출이 무한 대기하며 발견 — 단일 스레드 서버라 그 요청 하나가 전체를 막아버림) 서버 전체가
+        # 먹통이 된다. 이 함수는 종목 하나 조회할 때마다 불려서 특히 중요.
+        $res = Invoke-WebRequest -Uri $url -Headers @{ 'User-Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36' } -UseBasicParsing -TimeoutSec 15
         $text = $res.Content
     } catch { return @() }
     $matches = [regex]::Matches($text, '\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*(\d+)')

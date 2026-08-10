@@ -273,7 +273,11 @@ function Get-KrCorpList {
     $zipPath = Join-Path ([System.IO.Path]::GetTempPath()) ("corpCode_{0}.zip" -f (Get-Random))
     $extractDir = Join-Path ([System.IO.Path]::GetTempPath()) ("corpCodeExtract_{0}" -f (Get-Random))
     try {
-        Invoke-WebRequest -Uri "https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=$Global:DartApiKey" -OutFile $zipPath
+        # -TimeoutSec 없으면 응답 없는 연결에 단일 스레드 서버 전체가 멈춤(2026-08-10, render.com 배포 후
+        # 이 호출이 응답 없이 걸려 헬스체크까지 타임아웃되는 걸 실제로 발견 — DART API가 render.com의
+        # 미국 리전 IP를 느리게 처리하거나 막을 가능성이 있어 보임, 아래 재시도 로직과 별개로 최소한
+        # 서버 전체가 멈추는 것만은 반드시 막아야 함).
+        Invoke-WebRequest -Uri "https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=$Global:DartApiKey" -OutFile $zipPath -TimeoutSec 20
         New-Item -ItemType Directory -Path $extractDir | Out-Null
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $extractDir)
