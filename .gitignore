@@ -1,0 +1,31 @@
+# 개인 API 키 — 절대 커밋하지 않음. render.com에서는 환경변수(config.ps1 참고)로 대체.
+config.local.ps1
+
+# 런타임 캐시/락/로그 — 재생성되거나 서버 실행 중에만 의미 있는 파일
+data/cache/
+data/business_cache/
+data/corpcode.json
+data/peer_cache.json
+data/us_tickers.json
+data/account_gaps.log
+data/cb_scheme_scan.lock
+data/cb_scheme_scan_status.json
+server.lock
+server_startup.log
+
+# 외부 도구(배포 스크립트에서 별도 관리)
+cloudflared.exe
+
+# 작업 중 저장된 개인 스크린샷/참고 이미지 — 앱 자산이 아니고 일부는 API 키 등 민감정보가 찍혀
+# 있을 수 있어 저장소에 포함하지 않음(2026-08-10).
+*.jpg
+*.jpeg
+*.png
+
+# 일회성 조사/디버깅용 스크립트(server.ps1이 dot-source하지 않음, 배포에 불필요) — 그 중
+# _parse_cb_purposes.ps1에 DART API 키가 하드코딩돼 있는 걸 발견해(2026-08-10) 개별로 지우는 대신
+# 이 종류 전체를 저장소에서 제외함.
+_check_remaining_cb.ps1
+_parse_cb_purposes.ps1
+_scan_financial_accounts.ps1
+_warm_screener_cache.ps1

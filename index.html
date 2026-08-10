@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>종합 주식 분석기</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📊 종합 주식 분석기</h1>
+    <p class="subtitle">종목명이나 티커를 입력하면 현금흐름 · 재무건전성 · 수익성 · 밸류에이션을 점수화해 종합의견을 드립니다.</p>
+  </header>
+
+  <main>
+    <div class="dashboard-row">
+      <button id="dashboardReopen" class="dashboard-reopen hidden" title="검색한 종목 펼치기">📌 <span id="dashboardReopenCount"></span></button>
+
+      <div id="dashboardBox" class="side-dashboard side-topright hidden">
+        <div class="side-dashboard-header">
+          <span>📌 검색한 종목 <span id="dashboardCount" class="dashboard-count"></span></span>
+          <div class="dashboard-header-btns">
+            <button id="dashboardToggle" title="최소화">✕</button>
+          </div>
+        </div>
+        <div id="dashboardList" class="side-dashboard-list"></div>
+        <button id="dashboardClear" class="dashboard-clear-btn" title="전체 지우기">전체 지우기</button>
+      </div>
+    </div>
+
+    <section class="card hidden" id="featuredNewsCard">
+      <h2>📰 특징주 뉴스 검색</h2>
+      <div id="featuredNewsLink"></div>
+    </section>
+
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="예: 삼성전자, 005930, AAPL, Apple" autocomplete="off" />
+      <button id="searchBtn">검색</button>
+    </div>
+
+    <section class="card screener-card">
+      <h2 id="screenerToggle">🔍 스크리너 (조건으로 종목 찾기) <span class="screener-toggle-arrow">▾</span></h2>
+      <div id="screenerBody" class="hidden">
+        <p class="empty-note">지금까지 동종업계 비교에서 조회된 종목들 중에서 조건에 맞는 후보를 찾습니다. 전체 상장사 대상이 아니라 그동안 분석/비교했던 종목이 쌓일수록 더 많이 찾을 수 있습니다.</p>
+        <div class="screener-filters">
+          <label>ROE ≥ <input id="scMinRoe" type="number" placeholder="예: 10" step="0.1" /> %</label>
+          <label>PER ≤ <input id="scMaxPer" type="number" placeholder="예: 15" step="0.1" /> 배</label>
+          <label>부채비율 ≤ <input id="scMaxDebt" type="number" placeholder="예: 100" step="1" /> %</label>
+          <label>영업이익률 ≥ <input id="scMinOpMargin" type="number" placeholder="예: 5" step="0.1" /> %</label>
+          <button id="screenerRunBtn">찾기</button>
+        </div>
+        <div id="screenerResults"></div>
+      </div>
+    </section>
+
+    <div id="searchResults" class="search-results hidden"></div>
+
+    <div id="status" class="status hidden"></div>
+
+    <div id="report" class="report hidden">
+      <section class="card" id="headerCard"></section>
+
+      <section class="card" id="chartCard">
+        <h2>📉 주가 차트 · 기술적 신호 (참고용)</h2>
+        <div id="chartBox"></div>
+      </section>
+
+      <div class="report-grid">
+        <div class="report-col report-col-left">
+          <section class="card investment-card" id="investmentCard">
+            <h2>💡 투자포인트</h2>
+            <div id="investmentBox"></div>
+          </section>
+
+          <section class="card" id="profileCard">
+            <h2>🏢 기업 개요</h2>
+            <div id="profileBox"></div>
+          </section>
+
+          <section class="card" id="keyIssuesCard">
+            <h2>⚡ 최근 1년 주가 영향 이슈</h2>
+            <div id="keyIssuesBox"></div>
+          </section>
+
+          <section class="card">
+            <h2>📰 최근 주요공시</h2>
+            <div id="disclosureList"></div>
+          </section>
+
+          <section class="card" id="peerCard">
+            <h2>🏭 동종업계 비교 <span id="peerBadge" class="score-chip"></span></h2>
+            <div id="peerBox"></div>
+          </section>
+        </div>
+
+        <div class="report-col report-col-right">
+          <section class="card verdict-card">
+            <h2>🏆 종합 결론</h2>
+            <div id="verdictBox"></div>
+            <div class="download-bar">
+              <button id="dlDocx" class="dl-btn">📄 보고서 다운로드 (Word)</button>
+              <button id="dlXlsx" class="dl-btn secondary">📊 데이터 다운로드 (Excel)</button>
+            </div>
+          </section>
+
+          <section class="card opinion-card">
+            <h2>🧭 종합의견</h2>
+            <div id="opinionText"></div>
+          </section>
+
+          <section class="card">
+            <h2>💰 현금흐름 분석 <span id="cfScore" class="score-chip"></span></h2>
+            <div id="cashflowTable"></div>
+          </section>
+
+          <section class="card">
+            <h2>🩺 재무건전성 분석 <span id="stScore" class="score-chip"></span></h2>
+            <div id="healthTable"></div>
+          </section>
+
+          <section class="card">
+            <h2>📈 수익성 · 성장성 <span id="prScore" class="score-chip"></span></h2>
+            <div id="profitTable"></div>
+          </section>
+
+          <section class="card">
+            <h2>💵 밸류에이션 <span id="valScore" class="score-chip"></span></h2>
+            <div id="valuationTable"></div>
+          </section>
+
+          <section class="card">
+            <h2>🔎 지표별 점수 (17개)</h2>
+            <div id="indicatorTable"></div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <section class="card cb-monitor-card" id="cbMonitorCard">
+      <h2 id="cbMonitorToggle">📋 이번 달 CB(전환사채) 발행 현황 <span id="cbMonitorBadge" class="score-chip hidden"></span> <span class="screener-toggle-arrow">▾</span></h2>
+      <div id="cbMonitorBody" class="hidden">
+        <p class="empty-note">이번 달 전환사채 발행을 공시한 기업을 DART 원문 문서의 자금용도 코드 기준으로 자동 분류합니다 (시설투자·영업양수·타법인증권취득 50%+ = 성장, 채무상환 40%+ = 방어, 그 외 = 판단보류). 처음 조회 시 문서를 하나씩 내려받아 분석하므로 다소 시간이 걸릴 수 있습니다.</p>
+        <div class="report-grid">
+          <div class="report-col">
+            <div id="cbMonitorList"></div>
+          </div>
+          <div class="report-col">
+            <div class="cb-legend">
+              <p><span class="cb-dot cb-green"></span> 성장/전략형 — 시설투자·지분취득·영업양수 목적이 자금용도의 50% 이상</p>
+              <p><span class="cb-dot cb-red"></span> 채무상환/방어형 — 채무상환 목적이 40% 이상</p>
+              <p><span class="cb-dot cb-yellow"></span> 판단보류 — 운영자금 등 목적이 불명확</p>
+              <p>👑 최대주주 참여 — 인수인 명단에 회사 최대주주가 직접 포함된 건 (상단에 별도 목록으로도 표시)</p>
+              <button id="cbMonitorRefresh" class="dl-btn secondary">🔄 새로고침</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card cb-scheme-card" id="cbSchemeCard">
+      <h2 id="cbSchemeToggle">🚨 CB 작전주 메커니즘 대시보드 (관심종목) <span id="cbSchemeBadge" class="score-chip hidden"></span> <span class="screener-toggle-arrow">▾</span></h2>
+      <div id="cbSchemeBody" class="hidden">
+        <p class="empty-note">직접 지정한 관심종목의 CB(전환사채) 발행일과 상한가(종가 기준 +29% 이상) 발생일을 나란히 대조합니다. "CB→상한가 연계"는 CB 발행일로부터 60일 이내에 발생한 상한가 횟수로, 이 값이 클수록 CB 발행 직후 급등이 반복됐다는 뜻입니다. 이 표는 시세조종을 단정하는 도구가 아니라 공개된 공시·시세 데이터를 시간순으로 대조해볼 수 있게 돕는 참고 자료이며, 투자 조언이 아닙니다.</p>
+
+        <div class="cb-scheme-manage">
+          <div class="cb-scheme-add-box">
+            <input id="cbSchemeAddInput" type="text" placeholder="종목명 또는 종목코드로 검색해서 추가" autocomplete="off" />
+            <button id="cbSchemeAddSearchBtn" class="dl-btn secondary">검색</button>
+            <div id="cbSchemeAddResults"></div>
+          </div>
+          <button id="cbSchemeScanBtn" class="dl-btn secondary">🔍 빈발 CB 발행사 자동 스캔 (최근 180일·3회+)</button>
+          <div id="cbSchemeScanResult"></div>
+        </div>
+
+        <div id="cbSchemeTableWrap"></div>
+        <button id="cbSchemeRefresh" class="dl-btn secondary">🔄 새로고침</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

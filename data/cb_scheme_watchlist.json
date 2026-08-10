@@ -1,0 +1,387 @@
+﻿[
+    {
+        "name":  "포톤",
+        "corpCode":  "01047707",
+        "stockCode":  "208710",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1771727+09:00"
+    },
+    {
+        "name":  "이루온",
+        "corpCode":  "00390514",
+        "stockCode":  "065440",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1882308+09:00"
+    },
+    {
+        "name":  "NE능률",
+        "corpCode":  "00363927",
+        "stockCode":  "053290",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "RF머트리얼즈",
+        "corpCode":  "01343665",
+        "stockCode":  "327260",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "큐로홀딩스",
+        "corpCode":  "00296324",
+        "stockCode":  "051780",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "주성코퍼레이션",
+        "corpCode":  "00753643",
+        "stockCode":  "109070",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "중앙에너비스",
+        "corpCode":  "00149770",
+        "stockCode":  "000440",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "피델릭스",
+        "corpCode":  "00189538",
+        "stockCode":  "032580",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "주연테크",
+        "corpCode":  "00269241",
+        "stockCode":  "044380",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "차백신연구소(현 아리바이오LAB)",
+        "corpCode":  "01141599",
+        "stockCode":  "261780",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "상지건설",
+        "corpCode":  "00232007",
+        "stockCode":  "042940",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "나노엔텍",
+        "corpCode":  "00230425",
+        "stockCode":  "039860",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "정원엔시스",
+        "corpCode":  "00147772",
+        "stockCode":  "045510",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "에이프로젠바이오로직스",
+        "corpCode":  "00101044",
+        "stockCode":  "003060",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "남화토건",
+        "corpCode":  "00108001",
+        "stockCode":  "091590",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1892043+09:00"
+    },
+    {
+        "name":  "엑세스바이오",
+        "corpCode":  "00956028",
+        "stockCode":  "950130",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "계양전기",
+        "corpCode":  "00102618",
+        "stockCode":  "012200",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "화신정공",
+        "corpCode":  "00825223",
+        "stockCode":  "126640",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "에이프로젠",
+        "corpCode":  "00152385",
+        "stockCode":  "007460",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "한솔테크닉스",
+        "corpCode":  "00157399",
+        "stockCode":  "004710",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "케이피엠테크",
+        "corpCode":  "00206686",
+        "stockCode":  "042040",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "에이엔피",
+        "corpCode":  "00143314",
+        "stockCode":  "015260",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "얼라인드",
+        "corpCode":  "01073678",
+        "stockCode":  "238120",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "케일럼",
+        "corpCode":  "00961507",
+        "stockCode":  "258610",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "남선알미늄(우선주 포함)",
+        "corpCode":  "00107224",
+        "stockCode":  "008350",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "흥아해운",
+        "corpCode":  "00167208",
+        "stockCode":  "003280",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "부국철강",
+        "corpCode":  "00123781",
+        "stockCode":  "026940",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "빅텍",
+        "corpCode":  "00385363",
+        "stockCode":  "065450",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "에이루트(루트k 추정①)",
+        "corpCode":  "00608839",
+        "stockCode":  "096690",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "루트락(루트k 추정②)",
+        "corpCode":  "01262023",
+        "stockCode":  "253610",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "씨티알모빌리티",
+        "corpCode":  "00450010",
+        "stockCode":  "308170",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1902045+09:00"
+    },
+    {
+        "name":  "소프트센(우선주 포함)",
+        "corpCode":  "00204226",
+        "stockCode":  "032680",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "자이글",
+        "corpCode":  "01020524",
+        "stockCode":  "234920",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "한국팩키지",
+        "corpCode":  "00198192",
+        "stockCode":  "037230",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "일신바이오",
+        "corpCode":  "00385415",
+        "stockCode":  "068330",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "파인텍",
+        "corpCode":  "00820352",
+        "stockCode":  "131760",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "케이엠제약",
+        "corpCode":  "01095704",
+        "stockCode":  "225430",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "JW신약",
+        "corpCode":  "00110431",
+        "stockCode":  "067290",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "금호전기",
+        "corpCode":  "00106395",
+        "stockCode":  "001210",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "사토시홀딩스",
+        "corpCode":  "01075126",
+        "stockCode":  "223310",
+        "source":  "seed",
+        "addedAt":  "2026-08-09T16:40:18.1912039+09:00"
+    },
+    {
+        "name":  "모아라이프플러스",
+        "corpCode":  "00587925",
+        "stockCode":  "142760",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2437395+09:00"
+    },
+    {
+        "name":  "대진첨단소재",
+        "corpCode":  "01549472",
+        "stockCode":  "393970",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2495034+09:00"
+    },
+    {
+        "name":  "블루산업개발",
+        "corpCode":  "00141404",
+        "stockCode":  "006740",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2495034+09:00"
+    },
+    {
+        "name":  "중앙첨단소재",
+        "corpCode":  "00347716",
+        "stockCode":  "051980",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "넥써쓰",
+        "corpCode":  "01042429",
+        "stockCode":  "205500",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "모아데이타",
+        "corpCode":  "01423837",
+        "stockCode":  "288980",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "파이온엑스",
+        "corpCode":  "00781202",
+        "stockCode":  "900100",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "아리바이오홀딩스",
+        "corpCode":  "00605522",
+        "stockCode":  "290690",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "젬백스",
+        "corpCode":  "00492894",
+        "stockCode":  "082270",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "하이드로리튬",
+        "corpCode":  "00527491",
+        "stockCode":  "101670",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "넥사다이내믹스",
+        "corpCode":  "01440153",
+        "stockCode":  "351320",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "THE E\u0026M",
+        "corpCode":  "00519252",
+        "stockCode":  "089230",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "KR모터스",
+        "corpCode":  "00112378",
+        "stockCode":  "000040",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "루트K",
+        "corpCode":  "00620558",
+        "stockCode":  "195990",
+        "source":  "auto-frequent",
+        "addedAt":  "2026-08-09T16:40:18.2505038+09:00"
+    },
+    {
+        "name":  "해성옵틱스",
+        "corpCode":  "00483735",
+        "stockCode":  "076610",
+        "source":  "manual",
+        "addedAt":  "2026-08-10T09:44:05.2242718+09:00"
+    }
+]

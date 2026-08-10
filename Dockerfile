@@ -1,0 +1,19 @@
+# render.com(및 여느 Docker 호스트)용 배포 이미지. 이 서버는 원래 Windows PowerShell 5.1 로컬앱으로
+# 만들어졌는데, PowerShell Core(pwsh)는 Windows/Linux 양쪽에서 거의 같은 코드가 그대로 돌아가므로
+# 코드 전체를 다시 짜는 대신(Node/Python 포팅은 이전에 보류함) 이 이미지 안에서 pwsh로 실행한다.
+FROM mcr.microsoft.com/powershell:7.4-debian-bookworm-slim
+
+# lib.ps1이 SEC/DART 호출에 curl을 직접 쓰므로 설치해둔다(베이스 이미지엔 기본 포함 안 될 수 있음).
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
+WORKDIR /app
+COPY . .
+
+# render.com이 컨테이너에 $PORT를 주입하면 config.ps1이 이를 읽어 그 포트로 바인딩한다.
+EXPOSE 3477
+
+CMD ["pwsh", "-NoProfile", "-File", "server.ps1"]

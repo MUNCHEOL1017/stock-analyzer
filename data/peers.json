@@ -1,0 +1,97 @@
+[
+  {
+    "market": "KR",
+    "sector": "반도체",
+    "members": [
+      { "key": "00126380", "name": "삼성전자" },
+      { "key": "00164779", "name": "SK하이닉스" },
+      { "key": "00160843", "name": "DB하이텍" }
+    ]
+  },
+  {
+    "market": "KR",
+    "sector": "전선·전력기기",
+    "members": [
+      { "key": "00185356", "name": "제룡전기" },
+      { "key": "00260392", "name": "대원전선" },
+      { "key": "00105855", "name": "LS ELECTRIC" },
+      { "key": "00113207", "name": "대한전선" },
+      { "key": "00104768", "name": "가온전선" },
+      { "key": "00683469", "name": "일진전기" },
+      { "key": "00899556", "name": "제룡산업" }
+    ]
+  },
+  {
+    "market": "KR",
+    "sector": "자동차",
+    "members": [
+      { "key": "00164742", "name": "현대자동차" },
+      { "key": "00106641", "name": "기아" },
+      { "key": "00164788", "name": "현대모비스" }
+    ]
+  },
+  {
+    "market": "KR",
+    "sector": "2차전지",
+    "members": [
+      { "key": "01515323", "name": "LG에너지솔루션" },
+      { "key": "00126362", "name": "삼성SDI" },
+      { "key": "00631518", "name": "SK이노베이션" },
+      { "key": "01160363", "name": "에코프로비엠" },
+      { "key": "00155276", "name": "포스코퓨처엠" }
+    ]
+  },
+  {
+    "market": "KR",
+    "sector": "인터넷·플랫폼",
+    "members": [
+      { "key": "00266961", "name": "NAVER" },
+      { "key": "00258801", "name": "카카오" }
+    ]
+  },
+  {
+    "market": "KR",
+    "sector": "광학필름·디스플레이소재",
+    "members": [
+      { "key": "00526836", "name": "미래나노텍" },
+      { "key": "00494218", "name": "엘엠에스" },
+      { "key": "00228350", "name": "신화인터텍" },
+      { "key": "00129615", "name": "상보" }
+    ]
+  },
+  {
+    "market": "KR",
+    "sector": "비철금속",
+    "members": [
+      { "key": "00102858", "name": "고려아연" },
+      { "key": "00141307", "name": "영풍" },
+      { "key": "00684714", "name": "풍산" },
+      { "key": "00145464", "name": "이구산업" },
+      { "key": "00112651", "name": "대창" }
+    ]
+  },
+  {
+    "market": "US",
+    "sector": "반도체",
+    "members": [
+      { "key": "NVDA", "name": "NVIDIA" },
+      { "key": "AMD", "name": "AMD" },
+      { "key": "INTC", "name": "Intel" },
+      { "key": "MU", "name": "Micron" },
+      { "key": "QCOM", "name": "Qualcomm" },
+      { "key": "AVGO", "name": "Broadcom" },
+      { "key": "TXN", "name": "Texas Instruments" }
+    ]
+  },
+  {
+    "market": "US",
+    "sector": "빅테크",
+    "members": [
+      { "key": "AAPL", "name": "Apple" },
+      { "key": "MSFT", "name": "Microsoft" },
+      { "key": "GOOGL", "name": "Alphabet" },
+      { "key": "AMZN", "name": "Amazon" },
+      { "key": "META", "name": "Meta" }
+    ]
+  }
+]
