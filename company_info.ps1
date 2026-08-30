@@ -156,7 +156,7 @@ function Get-CustomerNamesFromHomepage {
 function Get-KrCompanyBasic {
     param([string]$CorpCode)
     try {
-        $res = Invoke-RestMethod -Uri "https://opendart.fss.or.kr/api/company.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode"
+        $res = Invoke-RestMethod -Uri "https://opendart.fss.or.kr/api/company.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode" -TimeoutSec 15
         if ($res.status -eq '000') { return $res }
     } catch {}
     return $null
@@ -176,7 +176,7 @@ function Get-KrBusinessReportRceptNoRaw {
     $begin = $end.AddDays(-500)
     $url = "https://opendart.fss.or.kr/api/list.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode&bgn_de=$($begin.ToString('yyyyMMdd'))&end_de=$($end.ToString('yyyyMMdd'))&pblntf_detail_ty=A001&page_count=5"
     try {
-        $res = Invoke-RestMethod -Uri $url
+        $res = Invoke-RestMethod -Uri $url -TimeoutSec 15
         if ($res.status -eq '000' -and $res.list -and $res.list.Count -gt 0) {
             $latest = $res.list | Sort-Object rcept_dt -Descending | Select-Object -First 1
             return $latest.rcept_no
@@ -481,7 +481,7 @@ function Get-KrKeyIssuesRaw {
     foreach ($ty in @('B','C','I','A')) {
         $url = "https://opendart.fss.or.kr/api/list.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode&bgn_de=$($begin.ToString('yyyyMMdd'))&end_de=$($end.ToString('yyyyMMdd'))&page_count=100&pblntf_ty=$ty"
         try {
-            $res = Invoke-RestMethod -Uri $url
+            $res = Invoke-RestMethod -Uri $url -TimeoutSec 15
             if ($res.status -eq '000' -and $res.list) { $all += $res.list }
         } catch {}
     }

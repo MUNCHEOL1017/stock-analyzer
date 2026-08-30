@@ -408,7 +408,7 @@ function Get-DartFinancials {
     param([string]$CorpCode, [int]$Year, [string]$FsDiv, [string]$ReprtCode = '11011')
     $url = "https://opendart.fss.or.kr/api/fnlttSinglAcntAll.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode&bsns_year=$Year&reprt_code=$ReprtCode&fs_div=$FsDiv"
     try {
-        $res = Invoke-RestMethod -Uri $url -Method Get
+        $res = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 15
         if ($res.status -eq '000' -and $res.list -and $res.list.Count -gt 0) { return $res.list }
         return $null
     } catch {
@@ -430,7 +430,7 @@ function Get-KrProfitabilityIndicatorsRaw {
     param([string]$CorpCode, [int]$Year, [string]$ReprtCode = '11011')
     $url = "https://opendart.fss.or.kr/api/fnlttSinglIndx.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode&bsns_year=$Year&reprt_code=$ReprtCode&idx_cl_code=M210000"
     try {
-        $res = Invoke-RestMethod -Uri $url -Method Get
+        $res = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 15
         if ($res.status -ne '000' -or -not $res.list) { return $null }
         $sga = $res.list | Where-Object { $_.idx_code -eq 'M211800' } | Select-Object -First 1
         $roaOp = $res.list | Where-Object { $_.idx_code -eq 'M212000' } | Select-Object -First 1
@@ -637,7 +637,7 @@ function Get-KrDisclosuresRaw {
     $begin = $end.AddDays(-120)
     $url = "https://opendart.fss.or.kr/api/list.json?crtfc_key=$Global:DartApiKey&corp_code=$CorpCode&bgn_de=$($begin.ToString('yyyyMMdd'))&end_de=$($end.ToString('yyyyMMdd'))&page_count=20"
     try {
-        $res = Invoke-RestMethod -Uri $url -Method Get
+        $res = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 15
         if ($res.status -ne '000' -or -not $res.list) { return @() }
         return $res.list | Sort-Object rcept_dt -Descending | Select-Object -First 15 | ForEach-Object {
             [PSCustomObject]@{
